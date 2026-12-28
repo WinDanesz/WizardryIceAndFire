@@ -1,0 +1,46 @@
+{
+	"pools": [
+		{
+			"name": "ifspellpack_books",
+			"rolls": {
+				"min": 1,
+				"max": 2
+			},
+			"entries": [
+				{
+					"type": "empty",
+					"weight": 20
+				},
+				{
+					"type": "item",
+					"name": "ifspellpack:ice_and_fire_spell_book",
+					"weight": 1,
+					"functions": [
+						{
+							"function": "ebwizardry:random_spell",
+							"undiscovered_bias": 0.3
+						}
+					]
+				},
+				{
+					"type": "item",
+					"name": "ifspellpack:ice_and_fire_scroll",
+					"weight": 1,
+					"functions": [
+						{
+							"function": "ebwizardry:random_spell",
+							"undiscovered_bias": 0.3
+						},
+						{
+							"function": "set_count",
+							"count": {
+								"min": 1,
+								"max": 3
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

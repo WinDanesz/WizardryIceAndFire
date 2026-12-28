@@ -36,8 +36,8 @@ public class EntityLightwardBattlemage extends EntitySlayerMage {
 	@Override
 	public SlayerMerchantTradeList initializeTrades() {
 		SlayerMerchantTradeList trades = new SlayerMerchantTradeList();
-		trades.add(new SlayerMerchantTrade(new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SILVER_LINING.metadata()), 8 + this.getRNG().nextInt(4)));
-		trades.add(new SlayerMerchantTrade(new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.LIGHTWARD_ARMAMENT.metadata()), 16 + this.getRNG().nextInt(8)));
+		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SILVER_LINING.metadata()), 8 + this.getRNG().nextInt(4)));
+		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.LIGHTWARD_ARMAMENT.metadata()), 16 + this.getRNG().nextInt(8)));
 		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.AMULET_LIGHTWARD), 25 + this.getRNG().nextInt(5)));
 		Collections.shuffle(trades);
 		return trades;

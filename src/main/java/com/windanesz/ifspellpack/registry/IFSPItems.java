@@ -4,10 +4,18 @@ import com.github.alexthe666.iceandfire.item.IafItemRegistry;
 import com.windanesz.ifspellpack.IFSpellPack;
 import com.windanesz.ifspellpack.item.*;
 import com.windanesz.wizardryutils.registry.ItemRegistry;
+import electroblob.wizardry.Wizardry;
+import electroblob.wizardry.block.BlockBookshelf;
+import electroblob.wizardry.inventory.ContainerBookshelf;
 import electroblob.wizardry.item.ItemArtefact;
+import electroblob.wizardry.item.ItemScroll;
+import electroblob.wizardry.item.ItemSpellBook;
+import electroblob.wizardry.misc.BehaviourSpellDispense;
+import net.minecraft.block.BlockDispenser;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -54,6 +62,11 @@ public final class IFSPItems {
 	public static final Item HEAD_GORGON_MASK = new ItemChargedArtefact(EnumRarity.EPIC, ItemArtefact.Type.HEAD, 1, new HashSet<>(Arrays.asList(IafItemRegistry.gorgon_head)), 1, 1);
 	public static final Item HEAD_TRIADIC_SERPENT_CROWN = new ItemArtefactIFSP(EnumRarity.UNCOMMON, ItemArtefact.Type.HEAD);
 	public static final Item RING_STINGER = new ItemChargedArtefact(EnumRarity.RARE, ItemArtefact.Type.RING, 10000, new HashSet<>(Arrays.asList(IafItemRegistry.myrmex_stinger)), 2000, 10);
+
+	//Spell books and scrolls
+
+	public static final Item SPELL_BOOK = new ItemSpellBook();
+	public static final Item SCROLL = new ItemScroll();
 
 	//Magic Gear
 
@@ -108,6 +121,11 @@ public final class IFSPItems {
 		ItemRegistry.registerItemArtefact(registry, "head_triadic_serpent_crown", IFSpellPack.MODID, HEAD_TRIADIC_SERPENT_CROWN);
 		ItemRegistry.registerItem(registry, "ring_stinger", IFSpellPack.MODID, RING_STINGER);
 
+		//Spell books and scrolls
+
+		ItemRegistry.registerItem(registry, "ice_and_fire_spell_book", IFSpellPack.MODID, SPELL_BOOK);
+		ItemRegistry.registerItem(registry, "ice_and_fire_scroll", IFSpellPack.MODID, SCROLL);
+
 		//Misc Items
 
 		ItemRegistry.registerItem(registry, "dragon_skull_omen", IFSpellPack.MODID, DRAGON_SKULL_OMEN);
@@ -123,4 +141,16 @@ public final class IFSPItems {
 
 	}
 
+	/** Called from preInit: Wizardry's bookshelves show the pack's books and scrolls with its own shelf textures. */
+	public static void registerBookshelfModelTextures() {
+		BlockBookshelf.registerBookModelTexture(() -> SPELL_BOOK, new ResourceLocation(Wizardry.MODID, "blocks/books_red"));
+		BlockBookshelf.registerBookModelTexture(() -> SCROLL, new ResourceLocation(Wizardry.MODID, "blocks/scrolls_blue"));
+	}
+
+	/** Called from init: lets the pack's books and scrolls go into bookshelves and its scrolls be cast by dispensers. */
+	public static void registerBookItems() {
+		ContainerBookshelf.registerBookItem(SPELL_BOOK);
+		ContainerBookshelf.registerBookItem(SCROLL);
+		BlockDispenser.DISPENSE_BEHAVIOR_REGISTRY.putObject(SCROLL, new BehaviourSpellDispense());
+	}
 }

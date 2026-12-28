@@ -127,6 +127,8 @@ item.ifspellpack:ring_stinger.desc=Your melee attacks sting targets, inflicting 
 
 
 item.ifspellpack:dragon_skull_omen.name=Dragon Skull Omen
+item.ifspellpack:ice_and_fire_spell_book.name=Ice and Fire Spell Book
+item.ifspellpack:ice_and_fire_scroll.name=Ice and Fire Scroll
 item.ifspellpack:dragonbone_dagger.name=Dragonbone Dagger
 item.ifspellpack:dread_steel_cloth.name=Dread Steel Cloth
 item.ifspellpack:dread_steel_ingot.name=Dread Steel Ingot

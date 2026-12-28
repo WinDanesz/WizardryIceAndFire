@@ -5,6 +5,7 @@ import com.windanesz.ifspellpack.command.CommandSchoolInfo;
 import com.windanesz.ifspellpack.command.CommandSlayerTracker;
 import com.windanesz.ifspellpack.item.ItemCharmDwarvenPocketForge;
 import com.windanesz.ifspellpack.registry.IFSPPackets;
+import com.windanesz.ifspellpack.registry.IFSPItems;
 import com.windanesz.ifspellpack.registry.IFSPLoot;
 import com.windanesz.ifspellpack.registry.IFSPVillagerProfessions;
 import com.windanesz.ifspellpack.school.School;
@@ -54,6 +55,7 @@ public class IFSpellPack {
 		proxy.registerRenderers();
 		// Loot
 		IFSPLoot.preInit();
+		IFSPItems.registerBookshelfModelTextures();
 	}
 
 	@EventHandler
@@ -63,6 +65,7 @@ public class IFSpellPack {
 		proxy.registerParticles();
 		proxy.init();
 		IFSPPackets.initPackets();
+		IFSPItems.registerBookItems();
 		NetworkRegistry.INSTANCE.registerGuiHandler(this, new IFSPGuiHandler());
 	}
 

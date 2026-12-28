@@ -1,5 +1,9 @@
 package com.windanesz.ifspellpack.registry;
 
+import java.util.Arrays;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.event.LootTableLoadEvent;
+import electroblob.wizardry.Wizardry;
 import com.windanesz.ifspellpack.IFSpellPack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.storage.loot.*;
@@ -28,9 +32,18 @@ public class IFSPLoot {
 	 */
 	public static void preInit() {
 		LootTableList.register(new ResourceLocation(IFSpellPack.MODID, "inject/rare_scrolls"));
+		LootTableList.register(new ResourceLocation(IFSpellPack.MODID, "chests/dungeon_additions"));
 
 	}
 
+
+	/** Adds the pack's spell books and scrolls to the same chests Wizardry adds its own loot to. */
+	@SubscribeEvent
+	public static void onLootTableLoadEvent(LootTableLoadEvent event) {
+		if (Arrays.asList(Wizardry.settings.lootInjectionLocations).contains(event.getName())) {
+			event.getTable().addPool(getAdditive(IFSpellPack.MODID + ":chests/dungeon_additions", "dungeon_additions"));
+		}
+	}
 
 	/**
 	 * Injects every element of sourcePool into targetPool

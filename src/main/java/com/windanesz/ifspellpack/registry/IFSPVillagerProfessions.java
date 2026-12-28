@@ -1,5 +1,6 @@
 package com.windanesz.ifspellpack.registry;
 
+import com.windanesz.ifspellpack.registry.IFSPItems;
 import com.github.alexthe666.iceandfire.entity.EntityMyrmexBase;
 import com.github.alexthe666.iceandfire.entity.IafVillagerRegistry;
 import com.github.alexthe666.iceandfire.item.IafItemRegistry;
@@ -26,27 +27,27 @@ public class IFSPVillagerProfessions {
 	}
 
 	public static void desertQueenInjections(VillagerRegistry.VillagerCareer career) {
-		career.addTrade(1, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.MYRMEX_BLESSING.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
-		career.addTrade(2, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SUMMON_MYRMEX_WORKER.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
-		career.addTrade(3, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SUMMON_MYRMEX_SOLDIER.metadata()), new EntityVillager.PriceInfo(20, 30), new EntityVillager.PriceInfo(1, 1)));
-		career.addTrade(4, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SUMMON_MYRMEX_SENTINEL.metadata()), new EntityVillager.PriceInfo(30, 40), new EntityVillager.PriceInfo(1, 1)));
-		career.addTrade(5, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SUMMON_MYRMEX_SWARM.metadata()), new EntityVillager.PriceInfo(40, 50), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(1, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.MYRMEX_BLESSING.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(2, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SUMMON_MYRMEX_WORKER.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(3, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SUMMON_MYRMEX_SOLDIER.metadata()), new EntityVillager.PriceInfo(20, 30), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(4, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SUMMON_MYRMEX_SENTINEL.metadata()), new EntityVillager.PriceInfo(30, 40), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(5, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SUMMON_MYRMEX_SWARM.metadata()), new EntityVillager.PriceInfo(40, 50), new EntityVillager.PriceInfo(1, 1)));
 	}
 
 	public static void desertSentinelInjections(VillagerRegistry.VillagerCareer career) {
-		career.addTrade(2, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SENTINEL_SHELL.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(2, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_desert_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SENTINEL_SHELL.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
 	}
 
 	public static void jungleQueenInjections(VillagerRegistry.VillagerCareer career) {
-		career.addTrade(1, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.MYRMEX_BLESSING.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
-		career.addTrade(2, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SUMMON_MYRMEX_WORKER.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
-		career.addTrade(3, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SUMMON_MYRMEX_SOLDIER.metadata()), new EntityVillager.PriceInfo(20, 30), new EntityVillager.PriceInfo(1, 1)));
-		career.addTrade(4, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SUMMON_MYRMEX_SENTINEL.metadata()), new EntityVillager.PriceInfo(30, 40), new EntityVillager.PriceInfo(1, 1)));
-		career.addTrade(5, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SUMMON_MYRMEX_SWARM.metadata()), new EntityVillager.PriceInfo(40, 50), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(1, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.MYRMEX_BLESSING.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(2, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SUMMON_MYRMEX_WORKER.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(3, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SUMMON_MYRMEX_SOLDIER.metadata()), new EntityVillager.PriceInfo(20, 30), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(4, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SUMMON_MYRMEX_SENTINEL.metadata()), new EntityVillager.PriceInfo(30, 40), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(5, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SUMMON_MYRMEX_SWARM.metadata()), new EntityVillager.PriceInfo(40, 50), new EntityVillager.PriceInfo(1, 1)));
 	}
 
 	public static void jungleSentinelInjections(VillagerRegistry.VillagerCareer career) {
-		career.addTrade(2, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SENTINEL_SHELL.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
+		career.addTrade(2, new EntityMyrmexBase.BasicTrade(new ItemStack(IafItemRegistry.myrmex_jungle_resin), new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SENTINEL_SHELL.metadata()), new EntityVillager.PriceInfo(10, 20), new EntityVillager.PriceInfo(1, 1)));
 	}
 
 

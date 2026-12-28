@@ -41,13 +41,13 @@ public class EntitySlayerMaster extends EntitySlayerMage {
 	@Override
 	public SlayerMerchantTradeList initializeTrades() {
 		SlayerMerchantTradeList trades = new SlayerMerchantTradeList();
-		trades.add(new SlayerMerchantTrade(new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SHACKLES.metadata()), 16 + this.getRNG().nextInt(8)));
-		trades.add(new SlayerMerchantTrade(new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.NO_ESCAPE.metadata()), 32 + this.getRNG().nextInt(16)));
-		trades.add(new SlayerMerchantTrade(new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.DRAGONREND.metadata()), 24 + this.getRNG().nextInt(12)));
-		trades.add(new SlayerMerchantTrade(new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.DRAGONBANE.metadata()), 16 + this.getRNG().nextInt(8)));
-		trades.add(new SlayerMerchantTrade(new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.LIVE_WIRE.metadata()), 16 + this.getRNG().nextInt(8)));
-		trades.add(new SlayerMerchantTrade(new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.CALL_BEAST.metadata()), 24 + this.getRNG().nextInt(12)));
-		trades.add(new SlayerMerchantTrade(new ItemStack(WizardryItems.spell_book, 1, IFSPSpells.SERPENT_SLAYER.metadata()), 24 + this.getRNG().nextInt(12)));
+		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SHACKLES.metadata()), 16 + this.getRNG().nextInt(8)));
+		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.NO_ESCAPE.metadata()), 32 + this.getRNG().nextInt(16)));
+		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.DRAGONREND.metadata()), 24 + this.getRNG().nextInt(12)));
+		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.DRAGONBANE.metadata()), 16 + this.getRNG().nextInt(8)));
+		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.LIVE_WIRE.metadata()), 16 + this.getRNG().nextInt(8)));
+		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.CALL_BEAST.metadata()), 24 + this.getRNG().nextInt(12)));
+		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.SPELL_BOOK, 1, IFSPSpells.SERPENT_SLAYER.metadata()), 24 + this.getRNG().nextInt(12)));
 		trades.add(new SlayerMerchantTrade(new ItemStack(IFSPItems.AMULET_DRAGON_SLAYER), 50 + this.getRNG().nextInt(10)));
 		Collections.shuffle(trades);
 		return trades;

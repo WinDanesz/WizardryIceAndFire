@@ -125,5 +125,11 @@ public final class IFSPSpells {
 		registry.register(CALL_DRAGON);
 		registry.register(SUMMON_SKELETAL_DRAGON);
 		registry.register(MENACE);
+
+		for (Spell spell : registry.getValuesCollection()) {
+			if (IFSpellPack.MODID.equals(spell.getRegistryName().getNamespace())) {
+				spell.items(IFSPItems.SPELL_BOOK, IFSPItems.SCROLL);
+			}
+		}
 	}
 }
