@@ -69,7 +69,13 @@ dependencies {
     implementation rfg.deobf("curse.maven:baubles-${baubles_projectid}:${baubles_fileid}")
     implementation rfg.deobf("mezz.jei:jei_${minecraft_version}:${jei_version}")
     implementation rfg.deobf("curse.maven:antique-atlas-${antiqueatlas_projectid}:${antiqueatlas_fileid}")
-    implementation rfg.deobf("curse.maven:iceandfirerotn-${iceandfire_projectid}:${iceandfire_fileid}")
+    // A dev (deobfuscated) jar of Ice and Fire in libs/Ice_and_Fire_RLCraft takes precedence over the CurseForge release
+    def localIceAndFire = fileTree(dir: 'libs/Ice_and_Fire_RLCraft', include: '*.jar')
+    if (localIceAndFire.isEmpty()) {
+        implementation rfg.deobf("curse.maven:iceandfirerotn-${iceandfire_projectid}:${iceandfire_fileid}")
+    } else {
+        implementation localIceAndFire
+    }
     implementation rfg.deobf("curse.maven:llibrary-${llibrary_projectid}:${llibrary_fileid}")
 
     // Example - Dependency descriptor:
