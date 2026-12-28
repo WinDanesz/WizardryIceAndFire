@@ -60,6 +60,11 @@ public class EntityDreadKnightMinion extends EntityDreadKnight implements ISummo
 	}
 
 	@Override
+	public boolean isDreadTeamMember() {
+		return false;
+	}
+
+	@Override
 	public boolean isOnSameTeam(Entity entityIn) {
 		return isOnScoreboardTeam(entityIn.getTeam());
 	}

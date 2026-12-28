@@ -50,6 +50,11 @@ public class EntityDreadHorseMinion extends EntityDreadHorse implements ISummone
 	}
 
 	@Override
+	public boolean isDreadTeamMember() {
+		return false;
+	}
+
+	@Override
 	public boolean isOnSameTeam(Entity entityIn) {
 		return isOnScoreboardTeam(entityIn.getTeam());
 	}

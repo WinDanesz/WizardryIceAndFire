@@ -1,6 +1,5 @@
 package com.windanesz.ifspellpack.item;
 
-import com.github.alexthe666.iceandfire.enums.EnumToolEffect;
 import com.github.alexthe666.iceandfire.item.IaFTool;
 import com.github.alexthe666.iceandfire.item.IafItemRegistry;
 import com.google.common.collect.Multimap;
@@ -107,7 +106,7 @@ public class ItemLightwardSword extends ItemSword implements IConjuredItem, IaFT
 	}
 
 	@Override
-	public EnumToolEffect getToolEffect() {
-		return EnumToolEffect.SILVER;
+	public int getToolMode() {
+		return 0; // silver
 	}
 }

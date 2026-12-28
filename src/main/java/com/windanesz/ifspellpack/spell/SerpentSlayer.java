@@ -1,9 +1,8 @@
 package com.windanesz.ifspellpack.spell;
 
-import com.github.alexthe666.iceandfire.entity.EntityTideTrident;
+import com.windanesz.ifspellpack.entity.projectile.EntityTideTridentIFSP;
 import com.github.alexthe666.iceandfire.item.ItemTideTrident;
 import com.windanesz.ifspellpack.IFSpellPack;
-import com.windanesz.ifspellpack.accessor.AccessorEntityTideTrident;
 import electroblob.wizardry.registry.WizardryItems;
 import electroblob.wizardry.spell.Spell;
 import electroblob.wizardry.util.EntityUtils;
@@ -13,7 +12,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.EnumAction;
-import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntityDispenser;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
@@ -62,13 +60,12 @@ public class SerpentSlayer extends Spell {
 			float damageMultiplier = this.getProperty(DAMAGE_MULTIPLIER).floatValue();
 			float velocity = this.getProperty(VELOCITY).floatValue() * modifiers.get(WizardryItems.range_upgrade);
 			int fireDuration = (int) (this.getProperty(DURATION).floatValue() * modifiers.get(WizardryItems.duration_upgrade));
-			EntityTideTrident trident = new EntityTideTrident(world, x, y, z, ItemStack.EMPTY);
+			EntityTideTridentIFSP trident = new EntityTideTridentIFSP(world, x, y, z);
 			trident.shoot(direction.getXOffset(), direction.getYOffset(), direction.getZOffset(), velocity, 1f);
 			trident.setDamage(damage);
 			trident.pickupStatus = EntityArrow.PickupStatus.DISALLOWED;
-			((AccessorEntityTideTrident)trident).ifspellpack$setSpell(true);
-			((AccessorEntityTideTrident)trident).ifspellpack$setDamageMultiplier(damageMultiplier);
-			((AccessorEntityTideTrident)trident).ifspellpack$setBurnDuration(fireDuration);
+			trident.setDamageMultiplier(damageMultiplier);
+			trident.setBurnDuration(fireDuration);
 			if (!world.isRemote) {
 				world.spawnEntity(trident);
 			}
@@ -85,14 +82,13 @@ public class SerpentSlayer extends Spell {
 			float velocity = this.getProperty(VELOCITY).floatValue() * modifiers.get(WizardryItems.range_upgrade);
 			int fireDuration = (int)(this.getProperty(DURATION).floatValue() * modifiers.get(WizardryItems.duration_upgrade));
 			velocity *= ItemTideTrident.getArrowVelocity(duration);
-			EntityTideTrident trident = new EntityTideTrident(world, caster, ItemStack.EMPTY);
+			EntityTideTridentIFSP trident = new EntityTideTridentIFSP(world, caster);
 			float inaccuracy = caster instanceof EntityPlayer ? 1f : EntityUtils.getDefaultAimingError(world.getDifficulty());
 			trident.shoot(caster, caster.rotationPitch, caster.rotationYaw, 0, velocity, inaccuracy);
 			trident.setDamage(damage);
 			trident.pickupStatus = EntityArrow.PickupStatus.DISALLOWED;
-			((AccessorEntityTideTrident)trident).ifspellpack$setSpell(true);
-			((AccessorEntityTideTrident)trident).ifspellpack$setDamageMultiplier(damageMultiplier);
-			((AccessorEntityTideTrident)trident).ifspellpack$setBurnDuration(fireDuration);
+			trident.setDamageMultiplier(damageMultiplier);
+			trident.setBurnDuration(fireDuration);
 			if (!world.isRemote) {
 				world.spawnEntity(trident);
 			}

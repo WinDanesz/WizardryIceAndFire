@@ -3,7 +3,6 @@ package com.windanesz.ifspellpack.spell;
 import com.github.alexthe666.iceandfire.entity.ChainEntityProperties;
 import com.github.alexthe666.iceandfire.item.IafItemRegistry;
 import com.windanesz.ifspellpack.IFSpellPack;
-import com.windanesz.ifspellpack.accessor.AccessorChainEntityProperties;
 import com.windanesz.ifspellpack.registry.IFSPItems;
 import electroblob.wizardry.item.ItemArtefact;
 import electroblob.wizardry.item.SpellActions;
@@ -51,7 +50,7 @@ public class NoEscape extends SpellAreaEffect {
 							if (chainProperties != null && chainProperties.isConnectedToEntity(entity, caster)) {
 								chainProperties.removeChain(entity, caster);
 								this.playSound(world, caster, ticksInUse, -1, modifiers);
-								if (((AccessorChainEntityProperties) chainProperties).ifspellpack$getDropsChain()) {
+								if (chainProperties.dropsChain()) {
 									EntityItem entityitem = new EntityItem(caster.world, caster.posX, caster.posY + (double) 1, caster.posZ, new ItemStack(IafItemRegistry.chain));
 									entityitem.setDefaultPickupDelay();
 									if (!world.isRemote) {
@@ -91,7 +90,7 @@ public class NoEscape extends SpellAreaEffect {
 			if (chainProperties != null) {
 				if (!chainProperties.isConnectedToEntity(target, caster)) {
 					chainProperties.addChain(target, caster);
-					((AccessorChainEntityProperties)chainProperties).ifspellpack$setDropsChain(false);
+					chainProperties.setDropsChain(false);
 					this.playSound(world, caster, ticksInUse, -1, modifiers);
 					return true;
 				}

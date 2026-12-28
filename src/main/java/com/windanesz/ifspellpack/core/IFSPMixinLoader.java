@@ -13,7 +13,6 @@ public class IFSPMixinLoader implements ILateMixinLoader {
 		// CLIENT ONLY
 		// COMMON
 		configs.add("ifspellpack.ebwizardry.mixins.json");
-		configs.add("ifspellpack.iceandfire.mixins.json");
 		return configs;
 	}
 
@@ -22,9 +21,6 @@ public class IFSPMixinLoader implements ILateMixinLoader {
 		// Only load mixins if the target mod is present
 		if (mixinConfig.contains("ebwizardry")) {
 			return Loader.isModLoaded("ebwizardry");
-		}
-		if (mixinConfig.contains("iceandfire")) {
-			return Loader.isModLoaded("iceandfire");
 		}
 		return true;
 	}

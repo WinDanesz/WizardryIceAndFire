@@ -104,6 +104,7 @@ public class ClientProxy extends CommonProxy {
 		RenderingRegistry.registerEntityRenderingHandler(EntityHydraBreathIFSP.class, RenderNothing::new);
 		RenderingRegistry.registerEntityRenderingHandler(EntityPixieChargeIFSP.class, RenderNothing::new);
 		RenderingRegistry.registerEntityRenderingHandler(EntitySeaSerpentBubblesIFSP.class, RenderNothing::new);
+		RenderingRegistry.registerEntityRenderingHandler(EntityTideTridentIFSP.class, RenderTideTrident::new);
 	}
 
 }

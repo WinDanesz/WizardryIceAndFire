@@ -11,6 +11,7 @@ import electroblob.wizardry.Wizardry;
 import electroblob.wizardry.entity.living.ISummonedCreature;
 import net.ilexiconn.llibrary.server.animation.IAnimatedEntity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.ai.*;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
@@ -24,6 +25,7 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
@@ -34,6 +36,7 @@ public class EntityTrollMinion extends EntityTroll implements ISummonedCreature 
 
 	private int lifetime = -1;
 	private UUID casterUUID;
+	private boolean sunlightImmune;
 
 	//private static final DataParameter<Boolean> SUNLIGHT_IMMUNE = EntityDataManager.createKey(EntityTrollMinion.class, DataSerializers.BOOLEAN);
 
@@ -169,6 +172,37 @@ public class EntityTrollMinion extends EntityTroll implements ISummonedCreature 
 /*	public boolean isSunlightImmune() {
 		return this.dataManager.get(SUNLIGHT_IMMUNE);
 	}*/
+
+	@Override
+	public boolean isSunlightImmune() {
+		return this.sunlightImmune;
+	}
+
+	public void setSunlightImmune(boolean sunlightImmune) {
+		this.sunlightImmune = sunlightImmune;
+	}
+
+	// The spell picks the troll type, so keep it instead of the biome type the parent would assign
+	@Override
+	public IEntityLivingData onInitialSpawn(DifficultyInstance difficulty, @Nullable IEntityLivingData livingdata) {
+		EnumTroll type = this.getType();
+		livingdata = super.onInitialSpawn(difficulty, livingdata);
+		this.setType(type);
+		this.setWeaponType(EnumTroll.getWeaponForType(type));
+		return livingdata;
+	}
+
+	@Override
+	public void writeEntityToNBT(NBTTagCompound compound) {
+		super.writeEntityToNBT(compound);
+		compound.setBoolean("SunlightImmune", this.sunlightImmune);
+	}
+
+	@Override
+	public void readEntityFromNBT(NBTTagCompound compound) {
+		super.readEntityFromNBT(compound);
+		this.sunlightImmune = compound.getBoolean("SunlightImmune");
+	}
 
 	@Override
 	public NBTTagCompound writeToNBT(NBTTagCompound compound) {

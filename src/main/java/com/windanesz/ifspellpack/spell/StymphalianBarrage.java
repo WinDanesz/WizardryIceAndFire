@@ -2,7 +2,6 @@ package com.windanesz.ifspellpack.spell;
 
 import com.github.alexthe666.iceandfire.entity.EntityStymphalianFeather;
 import com.windanesz.ifspellpack.IFSpellPack;
-import com.windanesz.ifspellpack.accessor.AccessorEntityStymphalianFeather;
 import electroblob.wizardry.item.SpellActions;
 import electroblob.wizardry.registry.WizardryItems;
 import electroblob.wizardry.spell.SpellRay;
@@ -84,7 +83,7 @@ public class StymphalianBarrage extends SpellRay {
 			double d3 = MathHelper.sqrt(d0 * d0 + d2 * d2);
 			EntityStymphalianFeather feather = new EntityStymphalianFeather(world, caster);
 			feather.setPosition(wingX, wingY, wingZ);
-			((AccessorEntityStymphalianFeather)feather).ifspellpack$setDroppable(false);
+			feather.setDropsItem(false);
 			feather.setDamage(damage);
 			feather.pickupStatus = EntityArrow.PickupStatus.DISALLOWED;
 			feather.shoot(d0, d1 + d3 * 0.10000000298023224D, d2, velocity, inaccuracy);
@@ -111,7 +110,7 @@ public class StymphalianBarrage extends SpellRay {
 			double d3 = MathHelper.sqrt(d0 * d0 + d2 * d2);
 			EntityStymphalianFeather feather = new EntityStymphalianFeather(world, caster);
 			feather.setPosition(wingX, wingY, wingZ);
-			((AccessorEntityStymphalianFeather)feather).ifspellpack$setDroppable(false);
+			feather.setDropsItem(false);
 			feather.setDamage(damage);
 			feather.pickupStatus = EntityArrow.PickupStatus.DISALLOWED;
 			feather.shoot(d0, d1 + d3 * 0.10000000298023224D, d2, velocity, inaccuracy);
@@ -134,7 +133,7 @@ public class StymphalianBarrage extends SpellRay {
 			float wingY = (float) (caster.posY + 1F);
 			EntityStymphalianFeather feather = new EntityStymphalianFeather(world, caster);
 			feather.setPosition(wingX, wingY, wingZ);
-			((AccessorEntityStymphalianFeather) feather).ifspellpack$setDroppable(false);
+			feather.setDropsItem(false);
 			feather.setDamage(damage);
 			feather.pickupStatus = EntityArrow.PickupStatus.DISALLOWED;
 			feather.shoot(caster, caster.rotationPitch, caster.rotationYaw, 0, velocity, inaccuracy);

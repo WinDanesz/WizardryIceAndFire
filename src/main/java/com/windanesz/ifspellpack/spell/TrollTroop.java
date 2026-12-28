@@ -2,7 +2,6 @@ package com.windanesz.ifspellpack.spell;
 
 import com.github.alexthe666.iceandfire.enums.EnumTroll;
 import com.windanesz.ifspellpack.IFSpellPack;
-import com.windanesz.ifspellpack.accessor.AccessorEntityTroll;
 import com.windanesz.ifspellpack.entity.living.EntityTrollMinion;
 import com.windanesz.ifspellpack.registry.IFSPItems;
 import com.windanesz.wizardryutils.tools.WizardryUtilsTools;
@@ -63,7 +62,7 @@ public class TrollTroop extends SpellMinionIFSP<EntityTrollMinion> {
         minion.setType(EnumTroll.values()[(alreadySpawned + trollVariant) % i]);
         minion.setWeaponType(EnumTroll.getWeaponForType(minion.getType()));
         if (caster instanceof EntityPlayer && ItemArtefact.isArtefactActive((EntityPlayer)caster, IFSPItems.CHARM_STONEBREAKER_SIGIL)) {
-            ((AccessorEntityTroll)minion).ifspellpack$setSunlightImmune(true);
+            minion.setSunlightImmune(true);
         }
     }
 

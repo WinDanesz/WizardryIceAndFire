@@ -56,6 +56,11 @@ public class EntityDreadScuttlerMinion extends EntityDreadScuttler implements IS
 	}
 
 	@Override
+	public boolean isDreadTeamMember() {
+		return false;
+	}
+
+	@Override
 	public boolean isOnSameTeam(Entity entityIn) {
 		return isOnScoreboardTeam(entityIn.getTeam());
 	}

@@ -2,7 +2,6 @@ package com.windanesz.ifspellpack.spell;
 
 import com.github.alexthe666.iceandfire.entity.EntityStymphalianFeather;
 import com.windanesz.ifspellpack.IFSpellPack;
-import com.windanesz.ifspellpack.accessor.AccessorEntityStymphalianFeather;
 import electroblob.wizardry.item.SpellActions;
 import electroblob.wizardry.registry.WizardryItems;
 import electroblob.wizardry.spell.Spell;
@@ -38,7 +37,7 @@ public class StymphalianStorm extends Spell {
 		float rotate = 360f / featherCount;
 		for (int i = 0; i < featherCount; i++) {
 			EntityStymphalianFeather feather = new EntityStymphalianFeather(world, caster);
-			((AccessorEntityStymphalianFeather)feather).ifspellpack$setDroppable(false);
+			feather.setDropsItem(false);
 			feather.setDamage(damage);
 			feather.pickupStatus = EntityArrow.PickupStatus.DISALLOWED;
 			feather.shoot(caster, 0, rotation, 0.0F, velocity, 1.0F);
@@ -60,7 +59,7 @@ public class StymphalianStorm extends Spell {
 		float rotate = 360f / featherCount;
 		for (int i = 0; i < featherCount; i++) {
 			EntityStymphalianFeather feather = new EntityStymphalianFeather(world, caster);
-			((AccessorEntityStymphalianFeather)feather).ifspellpack$setDroppable(false);
+			feather.setDropsItem(false);
 			feather.setDamage(damage);
 			feather.pickupStatus = EntityArrow.PickupStatus.DISALLOWED;
 			feather.shoot(caster, 0, rotation, 0.0F, velocity, 1.0F);

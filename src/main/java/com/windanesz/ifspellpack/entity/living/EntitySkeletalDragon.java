@@ -20,6 +20,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.ResourceLocation;
@@ -29,7 +30,6 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
-import java.util.Random;
 import java.util.UUID;
 
 public abstract class EntitySkeletalDragon extends EntityDragonBase implements ISummonedCreature {
@@ -63,11 +63,8 @@ public abstract class EntitySkeletalDragon extends EntityDragonBase implements I
 
 	@Override
 	protected void initEntityAI() {
-		this.tasks.addTask(0, new DragonAIRide<>(this));
 		this.tasks.addTask(1, this.aiSit = new EntityAISit(this));
 		this.tasks.addTask(2, new DragonAIMate(this, 1.0D));
-		this.tasks.addTask(3, new DragonAIReturnToRoost(this));
-		this.tasks.addTask(4, new DragonAIEscort(this, 1.5D));
 		this.tasks.addTask(5, new DragonAIAttackMelee(this, 1.5D, false));
 		this.tasks.addTask(7, new DragonAIWander(this, 1.0D));
 		this.tasks.addTask(8, new DragonAIWatchClosest(this, EntityLivingBase.class, 6.0F));
@@ -268,10 +265,6 @@ public abstract class EntitySkeletalDragon extends EntityDragonBase implements I
 	}
 
 	@Override
-	public void tryScorchTarget() {
-	}
-
-	@Override
 	public boolean isSkeletal() {
 		return true;
 	}
@@ -310,8 +303,12 @@ public abstract class EntitySkeletalDragon extends EntityDragonBase implements I
 	}
 
 	@Override
-	public boolean isAllowedToTriggerFlight() {
+	public boolean isHovering() {
 		return false;
+	}
+
+	@Override
+	public void setHovering(boolean hovering) {
 	}
 
 	@Override
@@ -327,33 +324,47 @@ public abstract class EntitySkeletalDragon extends EntityDragonBase implements I
 	@Override
 	public boolean attackEntityAsMob(Entity entityIn) {
 		this.getLookHelper().setLookPositionWithEntity(entityIn, 30.0F, 30.0F);
-		if(!this.isPlayingAttackAnimation()){
-			switch (groundAttack) {
-				case BITE:
-					this.setAnimation(ANIMATION_BITE);
-					break;
-				case TAIL_WHIP:
-					this.setAnimation(ANIMATION_TAILWHACK);
-					break;
-				case SHAKE_PREY:
-					boolean flag = false;
-					if (new Random().nextInt(2) == 0 && isDirectPathBetweenPoints(this, this.getPositionVector().add(0, this.height/2, 0), entityIn.getPositionVector().add(0, entityIn.height/2, 0)) &&
-							entityIn.width < this.width * 0.5F && this.getControllingPassenger() == null && this.getDragonStage() > 1 && !(entityIn instanceof EntityDragonBase) && !DragonUtils.isAnimaniaMob(entityIn)) {
-						this.setAnimation(ANIMATION_SHAKEPREY);
-						flag = true;
-						entityIn.startRiding(this);
-					}
-					if(!flag){
-						groundAttack = IafDragonAttacks.Ground.BITE;
-						this.setAnimation(ANIMATION_BITE);
-					}
-					break;
-				case WING_BLAST:
-					this.setAnimation(ANIMATION_WINGBLAST);
-					break;
-				default:
-					break;
+		Animation current = this.getAnimation();
+		if (current == ANIMATION_WINGBLAST || current == ANIMATION_SHAKEPREY) {
+			// EntityDragonBase deals the damage for these two while they play
+			return false;
+		}
+		if (current == ANIMATION_BITE) {
+			if (this.getAnimationTick() > 15 && this.getAnimationTick() < 25) {
+				return this.doBiteAttack(entityIn);
 			}
+			return false;
+		}
+		if (current == ANIMATION_TAILWHACK) {
+			if (this.getAnimationTick() > 20 && this.getAnimationTick() < 30) {
+				boolean success = entityIn.attackEntityFrom(DamageSource.causeMobDamage(this), (int) this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue());
+				if (entityIn instanceof EntityLivingBase) {
+					((EntityLivingBase) entityIn).knockBack(entityIn, this.getDragonStage() * 0.6F, 1, 1);
+				}
+				return success;
+			}
+			return false;
+		}
+		switch (this.rand.nextInt(4)) {
+			case 1:
+				if (this.rand.nextBoolean() && isDirectPathBetweenPoints(this, this.getPositionVector().add(0, this.height / 2, 0), entityIn.getPositionVector().add(0, entityIn.height / 2, 0))
+						&& entityIn.width < this.width * 0.5F && this.getControllingPassenger() == null && this.getDragonStage() > 1 && !(entityIn instanceof EntityDragonBase) && !DragonUtils.isAnimaniaMob(entityIn)) {
+					this.setAnimation(ANIMATION_SHAKEPREY);
+					entityIn.dismountRidingEntity();
+					entityIn.startRiding(this);
+				} else {
+					this.setAnimation(ANIMATION_BITE);
+				}
+				break;
+			case 2:
+				this.setAnimation(ANIMATION_TAILWHACK);
+				break;
+			case 3:
+				this.setAnimation(this.onGround ? ANIMATION_WINGBLAST : ANIMATION_BITE);
+				break;
+			default:
+				this.setAnimation(ANIMATION_BITE);
+				break;
 		}
 		return false;
 	}
