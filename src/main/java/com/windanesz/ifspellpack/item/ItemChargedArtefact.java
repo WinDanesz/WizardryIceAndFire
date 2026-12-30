@@ -99,6 +99,12 @@ public class ItemChargedArtefact extends ItemArtefactIFSP implements IWorkbenchI
 	}
 
 	@Override
+	@SideOnly(Side.CLIENT)
+	public boolean hasEffect(ItemStack stack) {
+		return isCharged(stack) && super.hasEffect(stack);
+	}
+
+	@Override
 	public int getSpellSlotCount(ItemStack stack) {
 		return 0;
 	}
